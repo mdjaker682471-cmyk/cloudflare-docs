@@ -1,8 +1,9 @@
 name: Warm Astro Cache
 
-# Seeds `node_modules/.astro` (content data store + incremental build outputs)
-# on `refs/heads/production` so PR (`preview`) and merge queue (`production`)
-# builds in `ci.yml` can restore a warm incremental cache.
+# Seeds `node_modules/.astro` (content data store, Markdown/MDX/icon transform
+# cache, and incremental build outputs) on `refs/heads/production` so PR
+# (`preview`) and merge queue (`production`) builds in `ci.yml` can restore a
+# warm incremental cache.
 #
 # GitHub Actions scopes caches to the branch that wrote them plus the default
 # branch (`production`), so caches saved during PR or merge-queue runs are
