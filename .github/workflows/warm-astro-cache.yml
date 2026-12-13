@@ -84,7 +84,7 @@ jobs:
           CURRENT_KEY: astro-cache-v2-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}-${{ github.run_id }}
         run: |
           ids=$(gh api "repos/$REPO/actions/caches?ref=refs/heads/production&key=$PREFIX&per_page=100" \
-            --jq --arg current "$CURRENT_KEY" '.actions_caches[] | select(.key != $current) | .id')
+            | jq -r --arg current "$CURRENT_KEY" '.actions_caches[] | select(.key != $current) | .id')
           for id in $ids; do
             gh api -X DELETE "repos/$REPO/actions/caches/$id" || true
           done

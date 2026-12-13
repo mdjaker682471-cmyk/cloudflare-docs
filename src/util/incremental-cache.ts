@@ -13,10 +13,15 @@ export const DOCS_AUXILIARY_DATA_COLLECTIONS = [
 	"pages-build-environment",
 	"pages-framework-presets",
 	"granular-control-applications",
+	"mcp-servers",
+	"skills-manifest",
 	"warp-releases",
 	"compatibility-flags",
 	"fields",
 	"stream",
+	"workers-ai-models",
+	"catalog-models",
+	"catalog-providers",
 ] as const satisfies readonly CollectionKey[];
 
 /**
